@@ -1,0 +1,185 @@
+:root {
+    --app-bg: linear-gradient(135deg, #111827 0%, #1f2937 50%, #0f172a 100%);
+    --panel-bg: rgba(255, 255, 255, 0.9);
+    --panel-border: rgba(255, 255, 255, 0.12);
+    --accent: #facc15;
+    --text-soft: #6b7280;
+}
+
+body.app-body {
+    background: #eb4034;
+    color: #f8fafc;
+}
+
+.app-navbar {
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(10px);
+}
+
+.hero-section {
+    min-height: 60vh;
+}
+
+.hero-card,
+.game-shell,
+.instruction-card,
+.game-card {
+    background: rgba(255, 255, 255, 0.96);
+    color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.5rem;
+}
+
+.hero-card {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(107, 114, 128, 0.15);
+}
+
+.feature-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    flex: 0 0 0.8rem;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.game-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+}
+
+.footer-blur {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(8px);
+}
+
+.game-shell,
+.instruction-card {
+    color: #111827;
+}
+
+.score-card {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.score-card strong {
+    font-size: 1.35rem;
+}
+
+.score-label {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-soft);
+}
+
+.canvas-wrap {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid #d1d5db;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+#dinoGame {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: manipulation;
+}
+
+.overlay-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.55);
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.overlay-message.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.list-group-item {
+    background: transparent;
+}
+
+.py-lg-6 {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        min-height: auto;
+    }
+
+    .score-card strong {
+        font-size: 1.15rem;
+    }
+}
+
+
+#hotAirBalloonGame {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: none;
+}
+
+.hot-air-wrap {
+    background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #ffffff 100%);
+}
+
+.powerup-note {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #374151;
+}
+
+.powerup-badge {
+    width: 1.9rem;
+    height: 1.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.powerup-badge.magnet {
+    background: #93c5fd;
+}
+
+.powerup-badge.slower {
+    background: #86efac;
+}
+
+.powerup-badge.immunity {
+    background: #fca5a5;
+}

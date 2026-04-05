@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}GameHub — Динозаврик{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+                <div class="game-shell p-3 p-md-4 shadow-lg">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                        <div>
+                            <h1 class="h3 fw-bold mb-1">Динозаврик</h1>
+                            <p class="text-secondary mb-0">Прыгайте через кактусы и продержитесь как можно дольше.</p>
+                        </div>
+                        <button id="restartButton" class="btn btn-warning rounded-pill px-4">Начать заново</button>
+                    </div>
+
+                    <div class="scoreboard row g-3 mb-3">
+                        <div class="col-sm-4">
+                            <div class="score-card">
+                                <span class="score-label">Счёт</span>
+                                <strong id="scoreValue">0</strong>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="score-card">
+                                <span class="score-label">Рекорд</span>
+                                <strong id="bestScoreValue">0</strong>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="score-card">
+                                <span class="score-label">Статус</span>
+                                <strong id="statusValue">Готово</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrap position-relative">
+                        <canvas id="dinoGame" width="900" height="320" aria-label="Игра динозаврик"></canvas>
+                        <div id="overlayMessage" class="overlay-message">
+                            <div>
+                                <h2 class="h4 mb-2">Нажмите пробел, ↑ или клик</h2>
+                                <p class="mb-0 text-secondary">Начните игру и перепрыгивайте препятствия.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="instruction-card p-4 shadow-sm h-100">
+                    <h2 class="h4 fw-bold mb-3">Управление</h2>
+                    <ul class="list-group list-group-flush small mb-4">
+                        <li class="list-group-item px-0">Пробел — прыжок</li>
+                        <li class="list-group-item px-0">Стрелка вверх — прыжок</li>
+                        <li class="list-group-item px-0">Клик по игровому полю — прыжок</li>
+                        <li class="list-group-item px-0">Кнопка «Начать заново» — перезапуск</li>
+                    </ul>
+
+                    <h3 class="h5 fw-semibold mb-2">Логика игры</h3>
+                    <p class="text-secondary small mb-0">
+                        Скорость постепенно увеличивается. После столкновения игра останавливается, а лучший результат сохраняется в браузере.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dino_game.js' %}"></script>
+{% endblock %}

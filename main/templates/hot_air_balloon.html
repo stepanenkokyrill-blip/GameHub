@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}GameHub — Воздушный шар{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+                <div class="game-shell p-3 p-md-4 shadow-lg">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                        <div>
+                            <h1 class="h3 fw-bold mb-1">Воздушный шар</h1>
+                            <p class="text-secondary mb-0">Поднимайтесь всё выше, уворачивайтесь от шипованных перегородок и собирайте пузыри.</p>
+                        </div>
+                        <button id="restartButton" class="btn btn-warning rounded-pill px-4">Начать заново</button>
+                    </div>
+
+                    <div class="scoreboard row g-3 mb-3">
+                        <div class="col-sm-3">
+                            <div class="score-card">
+                                <span class="score-label">Счёт</span>
+                                <strong id="scoreValue">0</strong>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="score-card">
+                                <span class="score-label">Рекорд</span>
+                                <strong id="bestScoreValue">0</strong>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="score-card">
+                                <span class="score-label">Статус</span>
+                                <strong id="statusValue">Готово</strong>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="score-card">
+                                <span class="score-label">Бустеры</span>
+                                <strong id="boostersValue">Нет</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrap position-relative hot-air-wrap">
+                        <canvas id="hotAirBalloonGame" width="900" height="560" aria-label="Игра воздушный шар"></canvas>
+                        <div id="overlayMessage" class="overlay-message">
+                            <div>
+                                <h2 class="h4 mb-2">Нажмите пробел, A / D, ← / → или клик</h2>
+                                <p class="mb-0 text-secondary">Шар поднимается сам. Ваша задача — смещаться влево и вправо между перегородками.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="instruction-card p-4 shadow-sm h-100">
+                    <h2 class="h4 fw-bold mb-3">Управление</h2>
+                    <ul class="list-group list-group-flush small mb-4">
+                        <li class="list-group-item px-0">A / D или ← / → — движение шара</li>
+                        <li class="list-group-item px-0">Пробел — старт / быстрый рестарт после проигрыша</li>
+                        <li class="list-group-item px-0">Клик или касание по полю — старт и движение к точке</li>
+                        <li class="list-group-item px-0">Кнопка «Начать заново» — полный сброс</li>
+                    </ul>
+
+                    <h3 class="h5 fw-semibold mb-2">Пузыри и усиления</h3>
+                    <p class="text-secondary small mb-3">
+                        За каждый пройденный ряд препятствий начисляется 1 очко, а каждый пузырь даёт ещё +10.
+                    </p>
+                    <div class="d-flex flex-column gap-2 small">
+                        <div class="powerup-note"><span class="powerup-badge magnet">M</span> Магнит — притягивает пузыри</div>
+                        <div class="powerup-note"><span class="powerup-badge slower">S</span> Замедление — снижает скорость игры</div>
+                        <div class="powerup-note"><span class="powerup-badge immunity">I</span> Иммунитет — позволяет не бояться шипов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/hot_air_balloon.js' %}"></script>
+{% endblock %}

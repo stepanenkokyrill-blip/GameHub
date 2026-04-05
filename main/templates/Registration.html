@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block style %}
+    input, input::placeholder{
+    border: 5px soild black;
+    border-radius:10px;
+    height:50px;
+    wight;100px;
+    text-align:center;
+}
+{% endblock %}
+{% block title %}GameHub — Регистрация{% endblock %}
+
+{% block content %}
+<form>
+    <p><input type="text", placeholder="Имя"></p>
+    <p><input type="password", placeholder="Пароль">
+    Пароль должен содержать не менее 5 символов.</p>
+</form>
+{% endblock %}

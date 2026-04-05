@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}GameHub — Главная{% endblock %}
+
+{% block content %}
+<section class="hero-section py-5 py-lg-6">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge rounded-pill text-bg-light px-3 py-2 mb-3">Новинка! Добавлена игра Flappy Bird</span>
+                <h1 class="display-5 fw-bold mb-3">Играй прямо в браузере</h1>
+                <p class="lead text-dark fw-bold mb-4">
+                    На данном сайте вы сможете насладиться простыми мини-играми прямо в браузере!
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#" class="btn btn-warning btn-lg px-4 rounded-pill">Предложить игру</a>
+                    <a href="#games-list" class="btn btn-outline-light btn-lg px-4 rounded-pill">Посмотреть игры</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-card p-4 p-lg-5 h-100">
+                    <h2 class="h4 fw-semibold mb-3">Как играть?</h2>
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <span>Выбираете игру ниже</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <span>Нажимаете "Играть"</span>
+                    </div>
+                    <div class="feature-item mb-0">
+                        <span class="feature-dot"></span>
+                        <span>Переходите на страницу с игрой и играете</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="games-list" class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Доступные игры</h2>
+            </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            {% for game in games %}
+            <div class="col-md-6 col-xl-4">
+                <div class="card border-0 shadow-lg h-100 game-card">
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                            <h3 class="h4 mb-0">{{ game.title }}</h3>
+                            <span class="badge text-bg-success rounded-pill">{{ game.status }}</span>
+                        </div>
+                        <p class="text-secondary flex-grow-1 mb-4">{{ game.description }}</p>
+                        <a href="{% url game.url_name %}" class="btn btn-dark rounded-pill mt-auto">Играть</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Flappy Bird{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <span class="badge text-bg-warning mb-3">Аркада</span>
+                        <h1 class="h3 mb-3">Flappy Bird</h1>
+                        <p class="text-secondary mb-4">
+                            Нажимайте <strong>Пробел</strong>, <strong>↑</strong> или кликайте по полю,
+                            чтобы птица взлетала и пролетала между трубами.
+                        </p>
+
+                        <div class="d-grid gap-2 mb-4">
+                            <button id="restartButton" class="btn btn-dark rounded-pill">
+                                Начать заново
+                            </button>
+                        </div>
+
+                        <div class="bg-light rounded-4 p-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-secondary">Счёт</span>
+                                <strong id="scoreValue">0</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-secondary">Рекорд</span>
+                                <strong id="bestScoreValue">0</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-secondary">Статус</span>
+                                <strong id="statusValue">Готово</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                    <div class="card-body p-3 p-md-4">
+                        <div class="position-relative mx-auto" style="max-width: 900px;">
+                            <canvas
+                                id="flappyGame"
+                                width="900"
+                                height="500"
+                                class="w-100 border rounded-4 bg-white"
+                                style="display: block;"
+                            ></canvas>
+
+                            <div
+                                id="overlayMessage"
+                                class="position-absolute top-50 start-50 translate-middle text-center bg-white shadow rounded-4 px-4 py-3"
+                                style="max-width: 340px;"
+                            >
+                                <h2 class="h4 mb-2">Нажмите пробел, ↑ или клик</h2>
+                                <p class="mb-0 text-secondary">
+                                    Проведите птицу между трубами и не врезайтесь.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 rounded-4 mt-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3">Как играть</h2>
+                        <ul class="mb-0 text-secondary">
+                            <li>Пробел / ↑ / клик — взмах крыльями</li>
+                            <li>Пролетайте между трубами</li>
+                            <li>За каждую пару труб начисляется 1 очко</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="{% static 'js/flappy_bird.js' %}"></script>
+{% endblock %}
